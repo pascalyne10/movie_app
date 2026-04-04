@@ -1,8 +1,8 @@
-
-'use client'
+"use client";
 import { Film } from "@/components/types/MovieTypes";
 import { TmdbApiKey } from "@/components/utils/Keys";
 import axios from "axios";
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 export default function Trending() {
@@ -22,34 +22,45 @@ export default function Trending() {
       console.error("error getting trending movies");
     }
   };
-  useEffect(()=>{
-    getTrending()
-  },[])
+  useEffect(() => {
+    getTrending();
+  }, []);
 
   return (
     <>
       <div className="">
-        <h2 className="text-center font-bold">trending movies</h2>
+        <h2 className="capitalize font-bold text-3xl">trending movies</h2>
         {isloading && (
           <div>
-            <div>loading</div>
+            <div className="text-center text-xl">loading</div>
           </div>
         )}
-        <div>
-          {trending.slice(0, 14).map((movie, index) => (
-            <div key={index}>
-              {movie.poster_path && (
-                <img
-                  src={`${image_url}${movie.poster_path}`}
-                  alt={movie.title}
-                  width="50px"
-                />
-              )}
-              <p>{movie.title}</p>
-              <p>{movie.release_date}</p>
-              <p>{movie.popularity}</p>
-              <p>{movie.overview.slice(0, 150)}</p>
-              
+        <div className="grid grid-cols-6 grid-rows-1 gap-2  ">
+          {trending.slice(0, 10).map((movie, index) => (
+            <div key={index} className=" p-2 relative">
+              <Link href={`/movies/${movie.id}`}>
+                {movie.poster_path && (
+                  <img
+                    src={`${image_url}${movie.poster_path}`}
+                    alt={movie.title}
+                    className="w-50 object-cover rounded-xl border-solid shadow"
+                  />
+                )}
+                <div className="ml-3 ">
+                  <p>
+                    <span className="font-bold uppercase">title:</span>
+                    {movie.title}
+                  </p>
+                  <p>
+                    <span className="font-bold uppercase">release Date:</span>{" "}
+                    {movie.release_date}
+                  </p>
+                  <p className="absolute top-2 right-2 w-20 h-10 flex items-center justify-center rounded-full bg-green-300 text-white font-bold shadow-lg">
+                    <span></span>
+                    {movie.popularity}
+                  </p>
+                </div>
+              </Link>
             </div>
           ))}
         </div>
